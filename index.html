@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Retro Tower</title>
+<meta name="description" content="Ten floors, ten arcade games, one elevator. Win each floor to ride to the top.">
+<meta name="theme-color" content="#0f2b2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23e8b84a' d='M7 0h2v3h2v3h2v10H3V6h2V3h2z'/%3E%3Cpath fill='%230f2b2b' d='M5 8h2v2H5zm4 0h2v2H9zm-4 4h2v2H5zm4 0h2v2H9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<main>
+  <aside id="side"><canvas id="tower" width="440" height="1280" aria-hidden="true"></canvas></aside>
+
+  <section id="lift">
+    <svg id="dial" viewBox="0 0 480 92" role="img" aria-label="Floor indicator"></svg>
+    <div id="frame">
+      <canvas id="screen" width="960" height="1280" aria-label="Game screen"></canvas>
+      <div class="door left"></div><div class="door right"></div>
+      <div id="plaque" role="dialog" aria-live="polite">
+        <p id="p-room"></p>
+        <h1 id="p-title"></h1>
+        <p id="p-stars" aria-hidden="true"></p>
+        <p id="p-goal"></p>
+        <p id="p-keys"></p>
+        <div id="p-btns"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside id="panel" aria-label="Elevator buttons">
+    <div id="floors"></div>
+    <div id="opts">
+      <button id="b-pause" type="button">Pause</button>
+      <button id="b-sound" type="button" aria-pressed="true">Sound on</button>
+      <button id="b-mode" type="button">Speed: Normal</button>
+    </div>
+    <p id="best"></p>
+  </aside>
+</main>
+<div id="pad" aria-hidden="true">
+  <div class="cross"><b data-k="u"></b><b data-k="l"></b><b data-k="r"></b><b data-k="d"></b></div>
+  <b class="fire" data-k="a"></b>
+</div>
+<script src="js/core.js"></script>
+<script src="js/floors-1-5.js"></script>
+<script src="js/floors-6-7.js"></script>
+<script src="js/floors-8-9.js"></script>
+<script src="js/floor-10.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
